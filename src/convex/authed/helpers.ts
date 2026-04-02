@@ -1,7 +1,10 @@
-// "authed" queries/mutations/actions are ones that get called from the client, protected by the clerk auth token
-
 import { customAction, customMutation, customQuery } from 'convex-helpers/server/customFunctions';
 import { action, mutation, query } from '../_generated/server';
+import {
+	findOrCreateUserFromIdentity,
+	getViewerByIdentity,
+	normalizeIdentityFromConvex
+} from '../lib/auth';
 
 export const authedQuery = customQuery(query, {
 	args: {},
@@ -11,7 +14,14 @@ export const authedQuery = customQuery(query, {
 			throw new Error('Unauthorized');
 		}
 
-		return { ctx: { ...ctx, identity }, args: {} };
+		const normalizedIdentity = normalizeIdentityFromConvex(identity);
+		const viewer = await getViewerByIdentity(ctx, normalizedIdentity);
+
+		if (!viewer) {
+			throw new Error('User account has not been synced yet');
+		}
+
+		return { ctx: { ...ctx, identity: normalizedIdentity, viewer }, args: {} };
 	}
 });
 
@@ -23,7 +33,10 @@ export const authedMutation = customMutation(mutation, {
 			throw new Error('Unauthorized');
 		}
 
-		return { ctx: { ...ctx, identity }, args: {} };
+		const normalizedIdentity = normalizeIdentityFromConvex(identity);
+		const viewer = await findOrCreateUserFromIdentity(ctx, normalizedIdentity);
+
+		return { ctx: { ...ctx, identity: normalizedIdentity, viewer }, args: {} };
 	}
 });
 
@@ -35,6 +48,6 @@ export const authedAction = customAction(action, {
 			throw new Error('Unauthorized');
 		}
 
-		return { ctx: { ...ctx, identity }, args: {} };
+		return { ctx: { ...ctx, identity: normalizeIdentityFromConvex(identity) }, args: {} };
 	}
 });

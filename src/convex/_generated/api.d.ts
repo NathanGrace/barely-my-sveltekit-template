@@ -8,24 +8,26 @@
  * @module
  */
 
-import type * as authed_conferences from "../authed/conferences.js";
-import type * as authed_demo from "../authed/demo.js";
-import type * as authed_helpers from "../authed/helpers.js";
-import type * as private_demo from "../private/demo.js";
-import type * as private_helpers from "../private/helpers.js";
+import type * as authed_auth from '../authed/auth.js';
+import type * as authed_helpers from '../authed/helpers.js';
+import type * as authed_organizations from '../authed/organizations.js';
+import type * as authed_sites from '../authed/sites.js';
+import type * as private_auth from '../private/auth.js';
+import type * as private_helpers from '../private/helpers.js';
+import type * as private_invitations from '../private/invitations.js';
+import type * as private_sites from '../private/sites.js';
 
-import type {
-  ApiFromModules,
-  FilterApi,
-  FunctionReference,
-} from "convex/server";
+import type { ApiFromModules, FilterApi, FunctionReference } from 'convex/server';
 
 declare const fullApi: ApiFromModules<{
-  "authed/conferences": typeof authed_conferences;
-  "authed/demo": typeof authed_demo;
-  "authed/helpers": typeof authed_helpers;
-  "private/demo": typeof private_demo;
-  "private/helpers": typeof private_helpers;
+	'authed/auth': typeof authed_auth;
+	'authed/helpers': typeof authed_helpers;
+	'authed/organizations': typeof authed_organizations;
+	'authed/sites': typeof authed_sites;
+	'private/auth': typeof private_auth;
+	'private/helpers': typeof private_helpers;
+	'private/invitations': typeof private_invitations;
+	'private/sites': typeof private_sites;
 }>;
 
 /**
@@ -36,10 +38,7 @@ declare const fullApi: ApiFromModules<{
  * const myFunctionReference = api.myModule.myFunction;
  * ```
  */
-export declare const api: FilterApi<
-  typeof fullApi,
-  FunctionReference<any, "public">
->;
+export declare const api: FilterApi<typeof fullApi, FunctionReference<any, 'public'>>;
 
 /**
  * A utility for referencing Convex functions in your app's internal API.
@@ -49,9 +48,6 @@ export declare const api: FilterApi<
  * const myFunctionReference = internal.myModule.myFunction;
  * ```
  */
-export declare const internal: FilterApi<
-  typeof fullApi,
-  FunctionReference<any, "internal">
->;
+export declare const internal: FilterApi<typeof fullApi, FunctionReference<any, 'internal'>>;
 
 export declare const components: {};

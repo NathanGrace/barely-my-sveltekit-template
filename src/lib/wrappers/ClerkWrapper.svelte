@@ -3,11 +3,7 @@
 
 	const { children } = $props();
 
-	const clerkContext = setClerkContext();
+	setClerkContext();
 </script>
 
-{#if clerkContext.isClerkLoaded}
-	{@render children()}
-{:else}
-	<div>Loading...</div>
-{/if}
+{@render children()}

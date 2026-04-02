@@ -1,15 +1,18 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
+import type { AuthContext } from '$lib/auth/types';
+import type { SiteResolution } from '$lib/server/types/route-resolvers';
+
 declare global {
 	namespace App {
-		// can customize this to be whatever u want
 		interface Error {
 			readonly message: string;
 			readonly kind: string;
 			readonly timestamp: number;
 			readonly traceId?: string;
 		}
-		// interface Locals {}
+		interface Locals {
+			auth: AuthContext;
+			site: SiteResolution;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}

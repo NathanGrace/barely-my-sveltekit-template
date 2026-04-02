@@ -6,7 +6,9 @@
 	const clerkContext = getClerkContext();
 
 	const getClerkAuthToken = async () => {
-		if (!clerkContext.currentSession) return null;
+		if (!clerkContext.currentSession) {
+			return null;
+		}
 
 		return clerkContext.currentSession.getToken({
 			template: 'convex'

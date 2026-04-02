@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { CONVEX_PRIVATE_BRIDGE_KEY } from '$env/static/private';
+import { env as privateEnv } from '$env/dynamic/private';
 import { ConvexHttpClient } from 'convex/browser';
 import { Data, Layer, ServiceMap } from 'effect';
 import * as Effect from 'effect/Effect';
@@ -61,9 +61,14 @@ export class ConvexPrivateService extends ServiceMap.Service<ConvexPrivateServic
 ) {
 	static readonly layer = Layer.sync(ConvexPrivateService, () => {
 		const convex = new ConvexHttpClient(CONVEX_URL);
+		const bridgeKey = privateEnv.CONVEX_PRIVATE_BRIDGE_KEY;
+
+		if (!bridgeKey) {
+			throw new Error('CONVEX_PRIVATE_BRIDGE_KEY is required');
+		}
 
 		const withApiKey = <Args extends DefaultFunctionArgs>(args: Omit<Args, 'apiKey'>) =>
-			({ ...args, apiKey: CONVEX_PRIVATE_BRIDGE_KEY }) as unknown as Args;
+			({ ...args, apiKey: bridgeKey }) as unknown as Args;
 
 		const createConvexError = <
 			Type extends 'query' | 'mutation' | 'action',
